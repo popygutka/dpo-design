@@ -1,0 +1,1556 @@
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Мех-мат СГУ: Фундаментальное образование для IT и науки в Саратове | Направления, Data Science обучение</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+            background-color: #fcfcfd;
+            color: #111827;
+        }
+        h1, h2, h3, h4 {
+            letter-spacing: -0.03em;
+        }
+        .font-newsreader {
+            font-family: 'Newsreader', serif;
+            letter-spacing: -0.02em;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 20px 25px -5px rgba(0, 0, 0, 0.02);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+        }
+        
+        .bg-blur-blob-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(238,242,255,1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+        .bg-blur-blob-2 {
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(243,232,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+
+        .bento-glow:hover {
+            box-shadow: 0 0 30px -5px rgba(79, 70, 229, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .code-window {
+            background: #0f111a;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== ЛЕТАЮЩИЕ ФОРМУЛЫ И МАТЕМАТИЧЕСКИЕ СИМВОЛЫ ===== */
+        @keyframes floatFormula1 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translate(180px, -120px) rotate(15deg); opacity: 0; }
+        }
+        @keyframes floatFormula2 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(-150px, -100px) rotate(-12deg); opacity: 0; }
+        }
+        @keyframes floatFormula3 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            18% { opacity: 1; }
+            82% { opacity: 1; }
+            100% { transform: translate(120px, -160px) rotate(20deg); opacity: 0; }
+        }
+        @keyframes floatFormula4 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            22% { opacity: 1; }
+            78% { opacity: 1; }
+            100% { transform: translate(-100px, -140px) rotate(-18deg); opacity: 0; }
+        }
+        @keyframes floatSymbol1 {
+            0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; transform: scale(1); }
+            80% { opacity: 0.7; }
+            100% { transform: translate(200px, -80px) scale(0.6); opacity: 0; }
+        }
+        @keyframes floatSymbol2 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            25% { opacity: 0.5; }
+            75% { opacity: 0.5; }
+            100% { transform: translate(-180px, -100px) rotate(360deg); opacity: 0; }
+        }
+
+        .formula-fly-1 { animation: floatFormula1 6s ease-in-out infinite; }
+        .formula-fly-2 { animation: floatFormula2 7s ease-in-out 1s infinite; }
+        .formula-fly-3 { animation: floatFormula3 5.5s ease-in-out 2s infinite; }
+        .formula-fly-4 { animation: floatFormula4 6.5s ease-in-out 3s infinite; }
+        .symbol-fly-1 { animation: floatSymbol1 8s ease-in-out 0.5s infinite; }
+        .symbol-fly-2 { animation: floatSymbol2 9s ease-in-out 1.5s infinite; }
+
+        .floating-math {
+            font-family: 'Times New Roman', 'Newsreader', serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            color: #4f46e5;
+            border-radius: 2rem;
+            padding: 0.25rem 1rem;
+            white-space: nowrap;
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            pointer-events: none;
+        }
+        .floating-symbol {
+            font-size: 2rem;
+            font-weight: 400;
+            background: transparent;
+            color: #818cf8;
+            text-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+            pointer-events: none;
+        }
+
+        /* Вращение шестерёнок */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-reverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        .animate-spin-slow-reverse {
+            animation: spin-slow-reverse 10s linear infinite;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="antialiased text-lg relative overflow-x-hidden">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[15%] left-[5%] formula-fly-1"><span class="floating-math">∫ e^x dx = e^x + C</span></div>
+        <div class="absolute top-[30%] right-[3%] formula-fly-2"><span class="floating-math">E = mc²</span></div>
+        <div class="absolute top-[60%] left-[8%] formula-fly-3"><span class="floating-math">a² + b² = c²</span></div>
+        <div class="absolute top-[75%] right-[10%] formula-fly-4"><span class="floating-math">lim (1+1/n)ⁿ = e</span></div>
+        <div class="absolute top-[20%] left-[15%] symbol-fly-1"><span class="floating-symbol">π</span></div>
+        <div class="absolute top-[50%] right-[12%] symbol-fly-2"><span class="floating-symbol">Σ</span></div>
+        <div class="absolute top-[80%] left-[20%] symbol-fly-1" style="animation-delay: 2.5s;"><span class="floating-symbol">√</span></div>
+        <div class="absolute top-[10%] right-[20%] symbol-fly-2" style="animation-delay: 3s;"><span class="floating-symbol">∞</span></div>
+        <div class="absolute top-[40%] left-[2%] formula-fly-3" style="animation-duration: 8s;"><span class="floating-math">F = m·a</span></div>
+        <div class="absolute top-[85%] right-[5%] formula-fly-1" style="animation-duration: 7s;"><span class="floating-math">∇·E = ρ/ε₀</span></div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-blur-blob-1"></div>
+    <div class="bg-blur-blob-2"></div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass-nav" id="main-nav">
+    <div class="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3 gap-2 max-w-full">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 min-w-0">
+            <a href="https://www.sgu.ru/struktura/mechmath" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSQpWrKhJO4I1BZvV5QkyhF2ICN6sRoSkDcfz24GQX_h_vCoO6q" alt="Логотип СГУ" class="h-7 sm:h-8 md:h-9 w-auto">
+            </a>
+            <span class="font-semibold text-sm sm:text-base md:text-lg whitespace-nowrap text-slate-900">Мех-мат СГУ</span>
+        </div>
+        <a href="#navigator" class="btn-gradient text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap flex-shrink-0">
+            Поступить
+        </a>
+    </div>
+</nav>
+
+<!-- Навигационные ссылки (гарантированно без скролла, с переносом) -->
+<div class="fixed top-[52px] sm:top-[60px] md:top-[64px] left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-4 md:gap-6 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="#synthesis" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Экосистема</a>
+        <a href="#navigator" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Направления</a>
+        <a href="#departments" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Кафедры</a>
+        <a href="#alumni" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Выпускники</a>
+    </div>
+</div>
+
+<!-- Автоматический отступ для контента -->
+<script>
+    (function() {
+        function adjustPadding() {
+            const navBar = document.getElementById('main-nav');
+            const navLinks = document.querySelector('.fixed.z-40');
+            if (navBar && navLinks) {
+                const totalHeight = navBar.offsetHeight + navLinks.offsetHeight;
+                document.body.style.paddingTop = totalHeight + 'px';
+            }
+        }
+        window.addEventListener('load', adjustPadding);
+        window.addEventListener('resize', adjustPadding);
+        setTimeout(adjustPadding, 50);
+    })();
+</script>
+
+<style>
+    /* Убираем старый фиксированный padding-top */
+    body {
+        padding-top: 0 !important;
+    }
+    /* Скрываем скроллбар только если он был от предыдущих версий (необязательно) */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    /* Дополнительная страховка: никаких горизонтальных скроллов */
+    body, html {
+        overflow-x: hidden;
+    }
+    .glass-nav, .fixed.z-40 {
+        max-width: 100%;
+    }
+</style>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-24 lg:pt-48 lg:pb-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative z-10 max-w-2xl">
+                <h1 class="text-5xl lg:text-7xl font-medium text-slate-900 leading-tight tracking-tight mb-6">
+                    От сложной математики —<br>
+                    <span class="font-newsreader italic font-light text-indigo-600 block mt-2"> к карьере в IT и науке</span>
+                </h1>
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed font-light max-w-lg">
+                    Мы даем мощную базу, которая позволяет не просто использовать готовый код, а понимать архитектуру данных, создавать сложные алгоритмы и строить карьеру в ведущих технологических компаниях.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 mb-16">
+                    <a href="#navigator" class="btn-gradient text-white px-8 py-4 rounded-full font-medium transition-transform hover:scale-105 uppercase tracking-wide text-sm shadow-lg shadow-indigo-500/25">
+                        Выбрать направление
+                    </a>
+                    <a href="#departments" class="bg-white text-slate-700 px-8 py-4 rounded-full font-medium border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all uppercase tracking-wide text-sm flex items-center gap-2">
+                        О факультете <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                    </a>
+                </div>
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200/60">
+                    <div><div class="text-indigo-600 mb-2"><iconify-icon icon="solar:cpu-linear" width="24" height="24" stroke-width="1.5"></iconify-icon></div><h3 class="font-medium text-base text-slate-900 mb-1">Фундамент</h3><p class="text-sm text-slate-500 font-light">Прикладные науки и познавательные дисциплины</p></div>
+                    <div><div class="text-indigo-600 mb-2"><iconify-icon icon="solar:test-tube-linear" width="24" height="24" stroke-width="1.5"></iconify-icon></div><h3 class="font-medium text-base text-slate-900 mb-1">Школы</h3><p class="text-sm text-slate-500 font-light">Научные школы ТФКП и спектральной теории</p></div>
+                    <div><div class="text-indigo-600 mb-2"><iconify-icon icon="solar:buildings-linear" width="24" height="24" stroke-width="1.5"></iconify-icon></div><h3 class="font-medium text-base text-slate-900 mb-1">Индустрия</h3><p class="text-sm text-slate-500 font-light">Стажировки в компаниях-партнерах</p></div>
+                </div>
+            </div>
+            <div class="relative hidden lg:block h-full min-h-[600px] perspective-1000">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-indigo-100/40 to-purple-100/40 rounded-full blur-3xl -z-10"></div>
+                <div class="absolute right-0 top-10 w-full max-w-md bg-white/80 backdrop-blur-xl border border-white/40 rounded-3xl card-shadow p-6 z-20 transition-transform duration-700 hover:-translate-y-2">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><iconify-icon icon="solar:chart-square-linear" width="20" height="20" stroke-width="1.5"></iconify-icon></div><div><div class="text-sm text-slate-500 font-medium">Наш сайт помог</div><div class="text-xs text-slate-400 font-light">Статистика: сколько людей благодаря нашему сайту удовлетворены информацией</div></div></div><div class="w-2 h-2 rounded-full bg-green-400"></div></div>
+                    <div class="space-y-4"><div class="h-2 w-full bg-slate-50 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 w-3/4 rounded-full"></div></div><div class="flex justify-between text-xs text-slate-400 font-medium"><span>Accuracy rate</span><span class="text-indigo-600">94.2%</span></div><div class="pt-4 flex gap-2"><div class="flex-1 bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="text-xs text-slate-400 mb-1">Nodes</div><div class="text-xl font-medium text-slate-700">12,450</div></div></div></div>
+                </div>
+                <div class="absolute -left-10 bottom-20 w-64 bg-white/90 backdrop-blur-md border border-white/50 rounded-2xl card-shadow p-5 z-30 transition-transform duration-700 hover:translate-y-2 hover:-translate-x-2">
+                    <div class="flex items-center gap-3 mb-3"><iconify-icon icon="solar:code-linear" width="16" height="16" stroke-width="1.5" class="text-slate-400"></iconify-icon><span class="text-xs font-medium text-slate-500">ML.py</span></div>
+                    <div class="text-xs font-mono text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed"><span class="text-purple-600">import</span> numpy <span class="text-purple-600">as</span> np<br><span class="text-purple-600">from</span> sklearn <span class="text-purple-600">import</span> svm<br><br>model = svm.SVC()<br>model.fit(X_train, y)</div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Interactive Bento Block: Synthesis of Math & Tech (Adapted Architecting resilient environments) -->
+    <section id="synthesis" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Dark glow background effects -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-16 max-w-3xl">
+                <h2 class="text-4xl lg:text-5xl font-medium tracking-tight mb-6 text-white">
+                    Синтез математики <br><span class="text-indigo-400 font-newsreader italic">и современных технологий</span>
+                </h2>
+                <p class="text-xl text-slate-400 font-light">На факультете мы строим отказоустойчивые цифровые среды. Вы изучаете не только строгие абстракции, но и учитесь превращать их в реальный код, архитектуру и продукты.</p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Box 1: Core Math (Span 2) -->
+                <div class="md:col-span-2 relative group overflow-hidden bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 bento-glow transition-all duration-500">
+                    <div class="flex justify-between items-start mb-12">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center border border-slate-700 text-indigo-400">
+                            <iconify-icon icon="solar:infinity-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-medium mb-3 text-slate-100">Чистая математика</h3>
+                        <p class="text-sm text-slate-400 font-light max-w-md">Математический анализ, алгебра, дифференциальная геометрия и другие дисциплины создают фундамент абстрактного мышления. Мы учим видеть структуры там, где другие видят хаос.</p>
+                    </div>
+                    <!-- Вместо Background Formula Graphic -->
+<div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10 group-hover:opacity-20 transition-all duration-700 pointer-events-none"
+     style="background-image: url('data:image/jpeg;base64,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')">
+</div>
+                </div>
+
+                <!-- Box 2: IT Stack -->
+                <div class="relative overflow-hidden bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 bento-glow transition-all duration-500 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center border border-slate-700 text-blue-400 mb-8">
+                        <iconify-icon icon="solar:monitor-smartphone-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-slate-100">Стек технологий</h3>
+                    <p class="text-sm text-slate-400 font-light mb-6 flex-grow">Высоконагруженные вычисления и Data Science на актуальном стеке.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg">Python</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg">C++</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg">SQL</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg">React</span>
+                    </div>
+                </div>
+              </section>
+    <!-- Навигатор профессий (Profession Navigator) -->
+     <!-- Навигатор профессий (Profession Navigator) -->
+<section id="navigator" class="py-24 lg:py-32 relative border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <h2 class="text-4xl lg:text-5xl font-medium text-slate-900 tracking-tight mb-6">Направления профессиональной подготовки</h2>
+            <p class="text-xl text-slate-500 font-light">Механико-математический факультет реализует подготовку по следующим направлениям.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-indigo-200 transition-colors">
+                <div class="mb-4 flex items-start justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-600 border border-indigo-100">38.03.05 • 4 года</span>
+                    <iconify-icon icon="solar:case-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Бизнес-информатика</h3>
+                <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Связующее звено между бизнесом и IT. Анализ потребностей компаний и внедрение цифровых решений для оптимизации процессов.</p>
+                
+                <div class="space-y-4 border-t border-slate-100 pt-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+                        <p class="text-sm text-slate-700">База → Системный анализ → Внедрение ERP → <strong class="font-medium text-indigo-600">Бизнес-аналитик</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-emerald-200 transition-colors">
+                <div class="mb-4 flex items-start justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600 border border-emerald-100">01.03.03 • 4 года</span>
+                    <iconify-icon icon="solar:dna-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Механика и математическое моделирование</h3>
+                <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Стык математики, физики и(или) медицины. Создание цифровых двойников органов и моделирование поведения тканей.</p>
+                
+                <div class="space-y-4 border-t border-slate-100 pt-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+                        <p class="text-sm text-slate-700">Мат.аппарат → Механика → R&amp;D проекты → <strong class="font-medium text-emerald-600">Инженер</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-orange-200 transition-colors">
+                <div class="mb-4 flex items-start justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-600 border border-orange-100">02.03.01 • 4 года</span>
+                    <iconify-icon icon="solar:network-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Математика и компьютерные науки</h3>
+                <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Фундаментальное направление для создателей алгоритмов. Понимание того, как работают нейросети и криптография "под капотом".</p>
+                
+                <div class="space-y-4 border-t border-slate-100 pt-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+                        <p class="text-sm text-slate-700">Алгебра/Анализ → ML/Криптография → ИИ → <strong class="font-medium text-orange-600">Data Scientist</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-fuchsia-200 transition-colors">
+                <div class="mb-4 flex items-start justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-100">01.03.02 • 4 года</span>
+                    <iconify-icon icon="solar:calculator-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Прикладная математика и информатика</h3>
+                <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Классическое направление для аналитиков и инженеров. Практическое применение математики в современных технологиях.</p>
+                
+                <div class="space-y-4 border-t border-slate-100 pt-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+                        <p class="text-sm text-slate-700">Алгебра/Анализ → Численные методы → Моделирование → <strong class="font-medium text-fuchsia-600">Аналитик данных</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-amber-200 transition-colors">
+                <div class="mb-4 flex items-start justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-600 border border-amber-100">09.03.03 • 4 года</span>
+                    <iconify-icon icon="solar:code-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Прикладная информатика</h3>
+                <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Ключевое звено между математикой и IT. Прикладной характер в 3D разработке и работе с заказчиками.</p>
+                
+                <div class="space-y-4 border-t border-slate-100 pt-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+                        <p class="text-sm text-slate-700">Математика → Информатика → Визуализация → <strong class="font-medium text-amber-600">Frontend разработчик</strong></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 6 -->
+<div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col h-full hover:border-emerald-200 transition-colors">
+    <div class="mb-4 flex items-start justify-between">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600 border border-emerald-100">09.03.03 • 4 года</span>
+        <iconify-icon icon="solar:graph-linear" width="20" height="20" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+    </div>
+    <h3 class="text-2xl font-medium text-slate-900 mb-3 tracking-tight">Прикладная информатика в экономике</h3>
+    <p class="text-sm text-slate-500 font-light mb-6 flex-grow">Анализ данных, экономико-математическое моделирование, цифровые платформы для бизнеса и финансового сектора.</p>
+    
+    <div class="space-y-4 border-t border-slate-100 pt-6">
+        <div>
+            <span class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Трек</span>
+            <p class="text-sm text-slate-700">Базы данных → Эконометрика → Маректинг → <strong class="font-medium text-emerald-600">Финансовый аналитик</strong></p>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+    <!-- Interactive Departments Block (Adapted Disciplines of Creation) -->
+    <section id="departments" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <!-- <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+                    Все исследования <iconify-icon icon="solar:arrow-right-up-linear" width="16" height="16" stroke-width="1.5"></iconify-icon>
+                </a> -->
+            </div>
+
+              <body class="antialiased selection:bg-[#EEF0FF] selection:text-[#5B58F6] overflow-x-hidden text-slate-600 bg-[#FAFAFA]">
+    <!-- Navigation -->
+    <!-- <nav id="site-nav" class="fixed w-full z-50 border-b border-slate-200/60 top-0 right-0 left-0 bg-white/80 backdrop-blur-2xl transition-all duration-300"> -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="relative flex h-20 items-center justify-between">
+  <h2 class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-slate-900" style="font-family: 'Playfair Display', serif;">
+          Кафедры
+          <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-600">
+              факультета
+            </span>
+        </h2>
+      </div>
+
+      <div class="md:w-[40%] md:text-right">
+        <p class="text-base lg:text-lg text-slate-500 font-normal leading-relaxed max-w-md ml-auto">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-2 sm:gap-3 lg:gap-4 h-[800px] lg:h-[640px] z-10 group/acc">
+
+    <!-- Panel 1: Brand Systems -->
+    <div class="relative rounded-3xl lg:rounded-[2.5rem] overflow-hidden cursor-pointer flex-1 min-h-[100px] lg:min-h-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group/panel hover:flex-[5] border border-slate-200/50 shadow-sm hover:shadow-xl">
+      <img src="https://www.sgu.ru/sites/default/files/styles/635x450/public/node/subdivisions/kafmathan/images/main/photo-kafmathan_0.jpg?itok=JS_Hoh67" alt="Кафедра математического анализа" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/panel:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent opacity-80 group-hover/panel:opacity-90 transition-opacity duration-500">
+      </div>
+
+      <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end">
+        <div class="flex items-center justify-between mb-auto opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700 delay-100 hidden lg:flex">
+          <!-- <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white"> -->
+            <svg xmlns="https://ru.ruwiki.ru/wiki/Математический_анализ" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle> -->
+            </svg>
+          <!-- </div> -->
+        </div>
+
+        <div class="w-full">
+          <div class="flex items-center gap-4">
+            <span class="text-white/50 font-mono text-xs tracking-[0.2em] hidden lg:block">01</span>
+            <h3 class="text-white text-2xl lg:text-3xl font-medium tracking-tight whitespace-nowrap truncate" style="font-family: 'Playfair Display', serif;">Математического анализа</h3>
+          </div>
+
+          <div class="grid grid-rows-[0fr] group-hover/panel:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="overflow-hidden min-h-0">
+              <div class="pt-4 pb-1">
+                <p class="text-white/80 text-sm lg:text-base font-light mb-6 max-w-md line-clamp-2 lg:line-clamp-3 leading-relaxed">
+                  Профессорско-преподавательский состав кафедры проводит лекционные и семинарские занятия на факультетах СГУ по ряду базовых курсов, закладывающих основы фундаментального университетского образования:
+
+математический анализ,
+теория функций комплексного переменного,
+теория функций действительного переменного, 
+высшая математика, 
+ 
+
+и специальных курсов:
+
+основные методы геометрической теории функций комплексного переменного,
+введение в теорию целых функций,
+введение в теорию функций многих комплексных переменных,
+гармонический анализ в евклидовых пространствах,
+двоичный гармонический анализ,
+введение в теорию всплесков.
+                </p>
+                <a href="https://www.sgu.ru/struktura/mechmath/kafmathan" target="_blank" rel="noopener noreferrer" 
+                 class="inline-flex items-center gap-2 text-white text-xs lg:text-sm font-medium tracking-wide uppercase hover:text-violet-300 transition-colors">
+                 Подробнее
+                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Product Design -->
+    <div class="relative rounded-3xl lg:rounded-[2.5rem] overflow-hidden cursor-pointer flex-1 min-h-[100px] lg:min-h-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group/panel hover:flex-[5] border border-slate-200/50 shadow-sm hover:shadow-xl">
+      <img src="https://www.sgu.ru/sites/default/files/styles/635x450/public/node/subdivisions/kafkatch/images/main/photo-kafkatch_0.jpg?itok=w2Ck8rO1" alt="Product Design" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/panel:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent opacity-80 group-hover/panel:opacity-90 transition-opacity duration-500">
+      </div>
+
+      <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end">
+        <div class="flex items-center justify-between mb-auto opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700 delay-100 hidden lg:flex">
+          <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M9 21V9"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="w-full">
+          <div class="flex items-center gap-4">
+            <span class="text-white/50 font-mono text-xs tracking-[0.2em] hidden lg:block">02</span>
+            <h3 class="text-white text-2xl lg:text-3xl font-medium tracking-tight whitespace-nowrap truncate" style="font-family: 'Playfair Display', serif;">Компьютерной алгебры и теории чисел</h3>
+          </div>
+
+          <div class="grid grid-rows-[0fr] group-hover/panel:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="overflow-hidden min-h-0">
+              <div class="pt-4 pb-1">
+                <p class="text-white/80 text-sm lg:text-base font-light mb-6 max-w-md line-clamp-2 lg:line-clamp-3 leading-relaxed">
+                  На протяжении многих лет сотрудники кафедры принимают активное участие в работе со школьниками, участвуют в организации и проведении олимпиад школьников по математике (Водолазов А.М., Кривобок В.В., Сецинская Е.В.), выступают руководителями смены для одаренных детей «Созвездие» (Водолазов А.М., Кривобок В.В.). Кроме того, доцент Кривобок В.В. является преподавателем математического кружка для школьников при механико-математическом факультете СГУ. Подавляющее большинство преподавателей кафедры активно сотрудничает с ведущими математическими школами города. Доценты кафедры Водолазов А.М., Кривобок В.В., Сецинская Е.В. являются руководителями кружков и спецкурсов для школьников ФТЛ, ЛМИ. Ежегодно Водолазов А.М., Кривобок В.В., Сецинская Е.В. принимают участие в проверке второй части ЕГЭ по математике в качестве экспертов.
+                </p>
+                <a href="https://www.sgu.ru/struktura/mechmath/kafkatch" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="inline-flex items-center gap-2 text-white text-xs lg:text-sm font-medium tracking-wide uppercase hover:text-violet-300 transition-colors">
+    Подробнее
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+    </svg>
+</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Launch Strategy -->
+    <div class="relative rounded-3xl lg:rounded-[2.5rem] overflow-hidden cursor-pointer flex-1 min-h-[100px] lg:min-h-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group/panel hover:flex-[5] border border-slate-200/50 shadow-sm hover:shadow-xl">
+      <img src="https://www.sgu.ru/sites/default/files/styles/635x450/public/node/subdivisions/kafgeom/images/main/photo-kafgeom_0.jpg?itok=7KeQSntV" alt="Launch Strategy" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/panel:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent opacity-80 group-hover/panel:opacity-90 transition-opacity duration-500">
+      </div>
+
+      <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end">
+        <div class="flex items-center justify-between mb-auto opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700 delay-100 hidden lg:flex">
+          <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
+              </path>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+              </path>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="w-full">
+          <div class="flex items-center gap-4">
+            <span class="text-white/50 font-mono text-xs tracking-[0.2em] hidden lg:block">03</span>
+            <h3 class="text-white text-2xl lg:text-3xl font-medium tracking-tight whitespace-nowrap truncate" style="font-family: 'Playfair Display', serif;">Геометрии</h3>
+          </div>
+
+          <div class="grid grid-rows-[0fr] group-hover/panel:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="overflow-hidden min-h-0">
+              <div class="pt-4 pb-1">
+                <p class="text-white/80 text-sm lg:text-base font-light mb-6 max-w-md line-clamp-2 lg:line-clamp-3 leading-relaxed">
+                  Профессорско-преподавательский состав кафедры проводит лекционные и практические занятия на факультетах СГУ по ряду базовых курсов, закладывающих основы фундаментального университетского образования:
+
+Аналитическая геометрия
+Геометрия
+Алгебра и геометрия
+Линейная алгебра и аналитическая геометрия
+ 
+
+и специальных курсов:
+
+Дополнительные главы геометрии
+Алгебры Ли и их приложения
+Булевы алгебры
+                </p>
+                <a href="https://www.sgu.ru/struktura/mechmath/kafgeom" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="inline-flex items-center gap-2 text-white text-xs lg:text-sm font-medium tracking-wide uppercase hover:text-violet-300 transition-colors">
+    Подробнее
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+    </svg>
+</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Creative Direction -->
+    <div class="relative rounded-3xl lg:rounded-[2.5rem] overflow-hidden cursor-pointer flex-1 min-h-[100px] lg:min-h-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group/panel hover:flex-[5] border border-slate-200/50 shadow-sm hover:shadow-xl">
+      <img src="https://www.sgu.ru/sites/default/files/styles/635x450/public/node/subdivisions/kafmtuibm/images/main/photo-kafmtuibm.png?itok=GfGA4v6P" alt="Creative Direction" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/panel:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent opacity-80 group-hover/panel:opacity-90 transition-opacity duration-500">
+      </div>
+
+      <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end">
+        <div class="flex items-center justify-between mb-auto opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700 delay-100 hidden lg:flex">
+          <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+              </path>
+              <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="w-full">
+          <div class="flex items-center gap-4">
+            <span class="text-white/50 font-mono text-xs tracking-[0.2em] hidden lg:block">04</span>
+            <h3 class="text-white text-2xl lg:text-3xl font-medium tracking-tight whitespace-nowrap truncate" style="font-family: 'Playfair Display', serif;">МТУиБМ</h3>
+          </div>
+
+          <div class="grid grid-rows-[0fr] group-hover/panel:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="overflow-hidden min-h-0">
+              <div class="pt-4 pb-1">
+                <p class="text-white/80 text-sm lg:text-base font-light mb-6 max-w-md line-clamp-2 lg:line-clamp-3 leading-relaxed">
+                  Кафедра была основана в 1937 году. Сегодня она специализируется на стыке математики, механики и медицины:
+                  Биомеханика: ученые кафедры разрабатывают математические модели и мобильные приложения для расчета параметров позвоночника, используемые в хирургии.
+                  Теория упругости: фундаментальные исследования деформаций твердых тел.
+                </p>
+                <a href="https://www.sgu.ru/struktura/mechmath/kafmtuibm" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="inline-flex items-center gap-2 text-white text-xs lg:text-sm font-medium tracking-wide uppercase hover:text-violet-300 transition-colors">
+    Подробнее
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+    </svg>
+</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 5: Growth Experiences -->
+    <div class="relative rounded-3xl lg:rounded-[2.5rem] overflow-hidden cursor-pointer flex-1 min-h-[100px] lg:min-h-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group/panel hover:flex-[5] border border-slate-200/50 shadow-sm hover:shadow-xl">
+      <img src="https://www.sgu.ru/sites/default/files/styles/635x450/public/node/subdivisions/tfip/images/main/photo-tfip_0.jpg?itok=342XmUMu" alt="Growth Experiences" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover/panel:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent opacity-80 group-hover/panel:opacity-90 transition-opacity duration-500">
+      </div>
+
+      <div class="absolute inset-0 p-6 lg:p-10 flex flex-col justify-end">
+        <div class="flex items-center justify-between mb-auto opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700 delay-100 hidden lg:flex">
+          <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="w-full">
+          <div class="flex items-center gap-4">
+            <span class="text-white/50 font-mono text-xs tracking-[0.2em] hidden lg:block">05</span>
+            <h3 class="text-white text-2xl lg:text-3xl font-medium tracking-tight whitespace-nowrap truncate" style="font-family: 'Playfair Display', serif;">ТФиСА</h3>
+          </div>
+
+          <div class="grid grid-rows-[0fr] group-hover/panel:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="overflow-hidden min-h-0">
+              <div class="pt-4 pb-1">
+                <p class="text-white/80 text-sm lg:text-base font-light mb-6 max-w-md line-clamp-2 lg:line-clamp-3 leading-relaxed">
+                  Кафедра теории функций и стохастического анализа обеспечивает чтение общих курсов «Математический анализ», «Теория функций комплексного переменного», «Математика», «Введение в математику и информатику», «Теория вероятностей и математическая статистика», «Стохастический анализ»,  «Исследование операций», «Теория игр»  на механико-математическом, экономическом факультетах, на факультете компьютерных и информационных технологий, Институте физике и других.
+                </p>
+                <a href="https://www.sgu.ru/struktura/mechmath/tfip" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="inline-flex items-center gap-2 text-white text-xs lg:text-sm font-medium tracking-wide uppercase hover:text-violet-300 transition-colors">
+    Подробнее
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+    </svg>
+</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    * представлен не весь состав кафедр факультета
+
+</div>
+</section><section class="antialiased min-h-screen flex flex-col overflow-hidden text-slate-900 font-sans" style="background:
+  radial-gradient(circle at top, rgba(99,102,241,0.08) 0%, rgba(99,102,241,0.02) 28%, transparent 55%),
+  linear-gradient(180deg, #f8fafc 0%, #eef2f7 42%, #e8edf5 100%); mask-image: linear-gradient(180deg, transparent, black 0%, black 90%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 90%, transparent);">
+
+  <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col border-x border-slate-200/70 relative bg-white/20 backdrop-blur-[2px]">
+
+    <!-- Corner points -->
+    <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+    <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+
+    <section id="alumni" class="antialiased min-h-screen flex flex-col overflow-hidden text-slate-900 font-sans" style="background:
+  radial-gradient(circle at top, rgba(99,102,241,0.08) 0%, rgba(99,102,241,0.02) 28%, transparent 55%),
+  linear-gradient(180deg, #f8fafc 0%, #eef2f7 42%, #e8edf5 100%); mask-image: linear-gradient(180deg, transparent, black 0%, black 90%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 90%, transparent);">
+
+  <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col border-x border-slate-200/70 relative bg-white/20 backdrop-blur-[2px]">
+
+    <!-- Corner points -->
+    <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+    <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+
+    <!-- Header -->
+    <header class="pt-24 pb-20 px-6 text-center border-b border-slate-200/70 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 bg-white/70 border border-slate-200/80 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-md text-[11px] uppercase tracking-[0.22em] text-indigo-500 font-medium">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.45)]"></span>
+        Возможности
+      </div>
+
+      <h2 class="text-5xl md:text-6xl font-normal tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.02]">
+        Выпускники факультета -<br>
+        <span class="italic text-indigo-500">наша гордость</span>
+      </h2>
+
+      <p class="mt-8 max-w-2xl mx-auto text-lg text-slate-500 leading-relaxed font-light">
+        Траектория движения наших выпускников не задана. У каждого — свое направление, ведущее в бесконечность возможностей.
+      </p>
+
+      <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+      <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+    </header>
+
+    <!-- Animated area -->
+    <main id="studio-motion-zone" class="flex-grow relative overflow-hidden min-h-[640px] lg:min-h-[720px]">
+
+      <!-- Controls -->
+      <div class="absolute top-6 right-6 flex gap-2 z-20">
+        <button id="pauseBtn" class="w-9 h-9 flex items-center justify-center bg-white/60 hover:bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-xl text-slate-600 transition-all cursor-pointer shadow-sm" aria-label="Pause animation">
+          <iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+        </button>
+        <button class="w-9 h-9 flex items-center justify-center bg-white/60 hover:bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-xl text-slate-600 transition-all cursor-pointer shadow-sm" aria-label="Settings">
+          <iconify-icon icon="solar:tuning-2-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+        </button>
+      </div>
+
+      <!-- New structure -->
+      <div class="relative z-10 grid lg:grid-cols-[260px_minmax(0,1fr)_260px] h-full min-h-[640px] lg:min-h-[720px]">
+
+        <!-- Left stats -->
+        <div class="border-r border-slate-200/70 bg-white/10 relative z-10">
+          <div class="grid grid-rows-2 h-full divide-y divide-slate-200/70">
+            <div class="studio-stat group flex flex-col items-center justify-center text-center px-8 py-16 relative transition-all duration-500 hover:bg-white/35 hover:backdrop-blur-md cursor-pointer overflow-hidden">
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 120%, rgba(99,102,241,0.12), transparent 55%);"></div>
+              <div class="relative z-10 text-5xl font-normal text-slate-900 tracking-tight group-hover:text-indigo-500 transition-colors duration-300">
+                <span class="countup" data-count="75" data-suffix="%">0</span>
+              </div>
+              <div class="relative z-10 mt-4 text-base text-slate-500 max-w-[220px] leading-relaxed group-hover:text-slate-600 transition-colors duration-300">
+                выпускников довольны <br>своим трудоустройством
+              </div>
+            </div>
+
+            <div class="studio-stat group flex flex-col items-center justify-center text-center px-8 py-16 relative transition-all duration-500 hover:bg-white/35 hover:backdrop-blur-md cursor-pointer overflow-hidden">
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 120%, rgba(99,102,241,0.10), transparent 55%);"></div>
+              <div class="relative z-10 text-5xl font-normal text-slate-900 tracking-tight group-hover:text-indigo-500 transition-colors duration-300">
+                <span class="countup" data-count="5" data-suffix="%">0</span>
+              </div>
+              <div class="relative z-10 mt-4 text-base text-slate-500 max-w-[220px] leading-relaxed group-hover:text-slate-600 transition-colors duration-300">
+                работают за границей <br>(Африка, США, Европа, Азия)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center animation -->
+        <div class="relative overflow-hidden min-h-[420px] lg:min-h-full">
+          <canvas class="block z-0 w-full h-full absolute inset-0" width="1260" height="1440" id="networkCanvas"></canvas>
+
+          <!-- soft overlay -->
+          <div class="absolute inset-0 pointer-events-none z-10" style="background:
+            radial-gradient(circle at 50% 100%, rgba(255,255,255,0.14), transparent 40%),
+            linear-gradient(to top, rgba(255,255,255,0.10), transparent 30%);">
+          </div>
+        </div>
+
+        <!-- Right stats -->
+        <div class="border-l border-slate-200/70 bg-white/10 relative z-10">
+          <div class="grid grid-rows-2 h-full divide-y divide-slate-200/70">
+            <div class="studio-stat group flex flex-col items-center justify-center text-center px-8 py-16 relative transition-all duration-500 hover:bg-white/35 hover:backdrop-blur-md cursor-pointer overflow-hidden">
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 120%, rgba(139,92,246,0.11), transparent 55%);"></div>
+              <div class="relative z-10 text-5xl font-normal text-indigo-500 tracking-tight">
+                <span class="countup" data-count="7" data-suffix="%">0</span>
+              </div>
+              <div class="relative z-10 mt-4 text-base text-slate-500 max-w-[220px] leading-relaxed group-hover:text-slate-600 transition-colors duration-300">
+                продолжают заниматься <br>наукой и преподаванием
+              </div>
+            </div>
+
+            <div class="studio-stat group flex flex-col items-center justify-center text-center px-8 py-16 relative transition-all duration-500 hover:bg-white/35 hover:backdrop-blur-md cursor-pointer overflow-hidden">
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 120%, rgba(129,140,248,0.12), transparent 55%);"></div>
+              <div class="relative z-10 text-5xl font-normal text-indigo-500 tracking-tight">
+                <span class="countup" data-count="200" data-suffix="+">0</span>
+              </div>
+              <div class="relative z-10 mt-4 text-base text-slate-500 max-w-[220px] leading-relaxed group-hover:text-slate-600 transition-colors duration-300">
+                выпускников ежегодно <br>трудоустраиваются по специальности
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+      <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/70 z-20"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('networkCanvas');
+      const zone = document.getElementById('studio-motion-zone');
+      const ctx = canvas.getContext('2d', { alpha: true });
+
+      let width, height, dpr;
+      let particles = [];
+      let isPlaying = true;
+      let animationFrameId;
+      let mouse = { x: 0, y: 0, active: false };
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      }
+
+      class Particle {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+          this.originSpread = width * 0.26;
+          this.originX = width / 2 + (Math.random() - 0.5) * this.originSpread;
+          this.originY = height + 80 + Math.random() * 50;
+
+          this.angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+          this.speed = 0.45 + Math.random() * 1.8;
+          this.distance = initial ? Math.random() * (height * 1.1) : Math.random() * 50;
+          this.maxLength = 30 + Math.random() * 150;
+          this.length = 0;
+          this.alpha = 0;
+          this.lineWidth = 0.5 + Math.random() * 1.4;
+          this.waveOffset = Math.random() * Math.PI * 2;
+        }
+
+        update(time) {
+          this.distance += this.speed;
+          this.length = Math.min(this.maxLength, this.distance * 0.9);
+
+          const normalized = this.distance / (height * 1.15);
+          this.alpha = Math.min(1, this.distance / 110) * Math.max(0, 1 - normalized * 0.88);
+
+          if (this.distance > height * 1.25) {
+            this.reset();
+          }
+
+          this.time = time;
+        }
+
+        draw() {
+          const waveX = Math.sin(this.time * 0.0015 + this.waveOffset + this.distance * 0.01) * 18;
+          const waveY = Math.cos(this.time * 0.0012 + this.waveOffset) * 6;
+
+          const baseStartX = this.originX + Math.cos(this.angle) * this.distance + waveX * 0.15;
+          const baseStartY = this.originY + Math.sin(this.angle) * this.distance + waveY;
+
+          const baseEndX = this.originX + Math.cos(this.angle) * (this.distance + this.length) + waveX;
+          const baseEndY = this.originY + Math.sin(this.angle) * (this.distance + this.length) + waveY * 0.35;
+
+          let startX = baseStartX;
+          let startY = baseStartY;
+          let endX = baseEndX;
+          let endY = baseEndY;
+
+          if (mouse.active) {
+            const dx = endX - mouse.x;
+            const dy = endY - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const influence = Math.max(0, 1 - dist / 180);
+
+            if (influence > 0) {
+              const pushX = (dx / (dist || 1)) * influence * 26;
+              const pushY = (dy / (dist || 1)) * influence * 18;
+              endX += pushX;
+              endY += pushY;
+              startX += pushX * 0.18;
+              startY += pushY * 0.12;
+            }
+          }
+
+          const depth = Math.min(1, this.distance / height);
+          const hue = 228 + depth * 18;
+          const saturation = 88;
+          const lightness = 76 - depth * 16;
+
+          const glowColor = `hsla(${hue}, ${saturation}%, ${lightness}%, ${this.alpha * 0.95})`;
+          const tailColor = `hsla(${hue}, ${saturation}%, ${lightness - 10}%, ${this.alpha * 0.06})`;
+
+          const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+          gradient.addColorStop(0, tailColor);
+          gradient.addColorStop(0.5, `hsla(${hue}, ${saturation}%, ${lightness}%, ${this.alpha * 0.18})`);
+          gradient.addColorStop(1, glowColor);
+
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(endX, endY);
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = this.lineWidth + depth * 0.8;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(endX, endY, 1.4 + depth * 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${hue}, 96%, 66%, ${this.alpha})`;
+          ctx.shadowColor = `hsla(${hue}, 96%, 66%, ${this.alpha * 0.65})`;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = window.innerWidth < 768 ? 140 : 280;
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function drawBackgroundGlow() {
+        const grad = ctx.createRadialGradient(width / 2, height * 0.9, 0, width / 2, height * 0.9, height * 0.7);
+        grad.addColorStop(0, 'rgba(99,102,241,0.12)');
+        grad.addColorStop(0.3, 'rgba(129,140,248,0.08)');
+        grad.addColorStop(0.7, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function animate(time = 0) {
+        if (!isPlaying) return;
+
+        ctx.clearRect(0, 0, width, height);
+        drawBackgroundGlow();
+
+        particles.forEach((p) => {
+          p.update(time);
+          p.draw();
+        });
+
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      zone.addEventListener('mousemove', (e) => {
+        const rect = zone.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      zone.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(animationFrameId);
+        resize();
+        if (isPlaying) animate();
+      });
+
+      resize();
+      animate();
+
+      const pauseBtn = document.getElementById('pauseBtn');
+      pauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          pauseBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+          animate();
+        } else {
+          pauseBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+          cancelAnimationFrame(animationFrameId);
+        }
+      });
+
+      // count up on view
+      const countEls = document.querySelectorAll('.countup');
+      const animateCount = (el) => {
+        if (el.dataset.animated === 'true') return;
+        el.dataset.animated = 'true';
+
+        const target = parseFloat(el.dataset.count || '0');
+        const suffix = el.dataset.suffix || '';
+        const hasDecimal = String(target).includes('.');
+        const duration = 1600;
+        const startTime = performance.now();
+
+        const update = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = target * eased;
+
+          el.textContent = hasDecimal
+            ? value.toFixed(1) + suffix
+            : Math.floor(value) + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = (hasDecimal ? target.toFixed(1) : target) + suffix;
+          }
+        };
+
+        requestAnimationFrame(update);
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.45 });
+
+      countEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+
+  </main>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script>
+    const toggleContainer = document.getElementById('toggle-container');
+        const toggleThumb = document.getElementById('toggle-thumb');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const toggleText = document.getElementById('toggle-text');
+        const labelMonthly = document.getElementById('label-monthly');
+        const labelYearly = document.getElementById('label-yearly');
+        const priceElements = document.querySelectorAll('.price-val');
+
+        let isYearly = false;
+
+        function updateToggleUI() {
+          toggleContainer.setAttribute('aria-checked', isYearly ? 'true' : 'false');
+
+          const containerWidth = toggleContainer.offsetWidth;
+          const thumbWidth = toggleThumb.offsetWidth;
+          const padding = 6;
+          const rightLeft = containerWidth - thumbWidth - padding;
+
+          if (isYearly) {
+            toggleThumb.style.left = rightLeft + 'px';
+            toggleText.innerText = 'Annually';
+            toggleIcon.setAttribute('icon', 'solar:calendar-linear');
+            toggleIcon.classList.remove('text-slate-500');
+            toggleIcon.classList.add('text-violet-600');
+
+            labelMonthly.classList.remove('text-slate-900');
+            labelMonthly.classList.add('text-slate-500');
+
+            labelYearly.classList.remove('text-slate-500');
+            labelYearly.classList.add('text-slate-900');
+
+            toggleContainer.style.background =
+              'repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px), linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%)';
+            toggleContainer.style.borderColor = '#c4b5fd';
+            toggleContainer.style.boxShadow =
+              '2px 2px 0px rgba(139,92,246,0.10), 4px 4px 0px rgba(139,92,246,0.08), 6px 6px 0px rgba(139,92,246,0.06), 8px 8px 0px rgba(139,92,246,0.04), 10px 10px 0px rgba(139,92,246,0.02), 20px 20px 30px rgba(139,92,246,0.22), inset 0 4px 8px rgba(0,0,0,0.08), inset 0 -2px 4px rgba(255,255,255,0.7), 0 0 0 6px rgba(245,243,255,0.8)';
+
+            toggleThumb.style.background = 'linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%)';
+            toggleThumb.style.boxShadow =
+              '1px 1px 0px rgba(139,92,246,0.15), 2px 2px 0px rgba(139,92,246,0.10), 3px 3px 0px rgba(139,92,246,0.08), 4px 4px 0px rgba(139,92,246,0.05), 5px 5px 0px rgba(139,92,246,0.03), 12px 12px 20px -4px rgba(139,92,246,0.35), inset 0 3px 4px rgba(255,255,255,1), inset 0 -2px 4px rgba(167,139,250,0.18)';
+            toggleThumb.style.borderColor = '#ddd6fe';
+          } else {
+            toggleThumb.style.left = padding + 'px';
+            toggleText.innerText = 'Monthly';
+            toggleIcon.setAttribute('icon', 'solar:wallet-money-linear');
+            toggleIcon.classList.remove('text-violet-600');
+            toggleIcon.classList.add('text-slate-500');
+
+            labelMonthly.classList.remove('text-slate-500');
+            labelMonthly.classList.add('text-slate-900');
+
+            labelYearly.classList.remove('text-slate-900');
+            labelYearly.classList.add('text-slate-500');
+
+            toggleContainer.style.background =
+              'repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)';
+            toggleContainer.style.borderColor = '#cbd5e1';
+            toggleContainer.style.boxShadow =
+              '2px 2px 0px rgba(0,0,0,0.04), 4px 4px 0px rgba(0,0,0,0.03), 6px 6px 0px rgba(0,0,0,0.02), 8px 8px 0px rgba(0,0,0,0.01), 10px 10px 0px rgba(0,0,0,0.01), 20px 20px 30px rgba(0,0,0,0.1), inset 0 4px 8px rgba(0,0,0,0.05), inset 0 -2px 4px rgba(255,255,255,0.7), 0 0 0 6px rgba(248,250,252,0.8)';
+
+            toggleThumb.style.background = 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)';
+            toggleThumb.style.boxShadow =
+              '1px 1px 0px rgba(0,0,0,0.10), 2px 2px 0px rgba(0,0,0,0.08), 3px 3px 0px rgba(0,0,0,0.06), 4px 4px 0px rgba(0,0,0,0.04), 5px 5px 0px rgba(0,0,0,0.02), 12px 12px 20px -4px rgba(0,0,0,0.15), inset 0 3px 4px rgba(255,255,255,1), inset 0 -2px 4px rgba(0,0,0,0.05)';
+            toggleThumb.style.borderColor = '#e2e8f0';
+          }
+
+          priceElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(4px)';
+            el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+
+            setTimeout(() => {
+              el.innerText = '$' + (isYearly ? el.dataset.yearly : el.dataset.monthly);
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            }, 180);
+          });
+        }
+
+        toggleContainer.addEventListener('click', () => {
+          isYearly = !isYearly;
+          updateToggleUI();
+        });
+
+        toggleContainer.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            isYearly = !isYearly;
+            updateToggleUI();
+          }
+        });
+
+        window.addEventListener('resize', updateToggleUI);
+
+        updateToggleUI();
+  </script>
+</section>
+
+    <!-- Footer CTA -->
+    <section class="antialiased overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200 lg:py-32 py-20 text-slate-300 relative bg-[#020617]" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Background Contrast & Gradients -->
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.15),transparent_60%)] blur-[100px]">
+        </div>
+        <div class="absolute top-[40%] -right-[20%] w-[60%] h-[60%] bg-[radial-gradient(circle_at_center,rgba(6px,182,212,0.12),transparent_60%)] blur-[100px]">
+        </div>
+
+        <!-- Subtle Grid -->
+        <div style="background-size:40px 40px;
+            background-image:linear-gradient(to right,rgba(255,255,255,0.03) 1px,transparent 1px),
+            linear-gradient(to bottom,rgba(255,255,255,0.03) 1px,transparent 1px);
+            mask-image:radial-gradient(circle at center,black 40%,transparent 80%);
+            -webkit-mask-image:radial-gradient(circle at center,black 40%,transparent 80%);" class="absolute inset-0">
+        </div>
+    </div>
+
+    <main class="z-10 flex w-full relative items-center justify-center">
+        <div class="max-w-[1280px] w-full mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+
+            <!-- Left Text -->
+            <div class="flex flex-col items-start space-y-8 max-w-xl relative z-20">
+
+                <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium shadow-[0_0_15px_rgba(99,102,241,0.15)] backdrop-blur-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 relative flex items-center justify-center">
+                        <span class="absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" style="animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite;"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-indigo-500"></span>
+                    </span>
+                    Мы ждем именно вас
+                </div>
+
+                <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-medium tracking-tight leading-[1.05] text-white">
+                    И не забывай: <br class="hidden sm:block">
+                    МЕХ-МАТ - <br class="hidden sm:block">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-400" style="background-size: 200% auto; animation: shine 5s linear infinite;">
+                        ЭТО ГЛОБАЛЬНО
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-400 leading-relaxed font-light max-w-[440px]">
+                    Выпускникам нашего факультета открыты все двери и возможности. Не упускай свой шанс стать востребованным!
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 pt-2 w-full sm:w-auto">
+
+                    <a href="https://www.sgu.ru/abiturient" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-slate-950 font-medium text-sm flex items-center justify-center gap-2 hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 active:scale-95 group">
+                      Хочу на мех-мат
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </a>
+
+                    <a href="https://www.sgu.ru/sveden/inter" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium text-sm flex items-center justify-center gap-2 hover:bg-white/10 transition-all hover:-translate-y-0.5 active:scale-95">
+                      ВУЗы-партнеры
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Globe -->
+            <div class="relative w-full aspect-square max-w-[600px] mx-auto lg:h-[600px] flex items-center justify-center">
+
+                <div id="webgl-globe-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-10"></div>
+
+                <!-- Labels -->
+                <div class="absolute inset-0 w-full h-full pointer-events-none z-20">
+
+                    <div class="floating-label absolute top-[15%] left-[5%] bg-slate-900/80 backdrop-blur-md border border-slate-700/50 rounded-full px-4 py-2 text-xs font-medium text-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                        Востребованность
+                    </div>
+
+                    <div class="floating-label absolute top-[28%] right-[0%] bg-slate-900/80 backdrop-blur-md border border-slate-700/50 rounded-full px-4 py-2 text-xs font-medium text-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-2" data-offset="1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        Возможность
+                    </div>
+
+                    <div class="floating-label absolute bottom-[22%] left-[2%] bg-slate-900/80 backdrop-blur-md border border-slate-700/50 rounded-full px-4 py-2 text-xs font-medium text-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-2" data-offset="3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+                        Практичность
+                    </div>
+
+                    <div class="floating-label absolute bottom-[12%] right-[8%] bg-slate-900/80 backdrop-blur-md border border-slate-700/50 rounded-full px-4 py-2 text-xs font-medium text-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-2" data-offset="4.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        В ногу со временем
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <style>
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof THREE === 'undefined') return;
+            
+            const container = document.getElementById('webgl-globe-container');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(
+                45,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+
+            camera.position.z = 3.6;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const globeGroup = new THREE.Group();
+            scene.add(globeGroup);
+
+            // Core solid sphere
+            const coreGeometry = new THREE.SphereGeometry(1, 64, 64);
+            const coreMaterial = new THREE.MeshBasicMaterial({
+                color: 0x020617,
+                transparent: true,
+                opacity: 0.98
+            });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            globeGroup.add(core);
+
+            // Wireframe icosahedron
+            const geometry = new THREE.IcosahedronGeometry(1.015, 8);
+            const edges = new THREE.EdgesGeometry(geometry);
+            const wireMaterial = new THREE.LineBasicMaterial({
+                color: 0x818cf8,
+                transparent: true,
+                opacity: 0.25
+            });
+            const wire = new THREE.LineSegments(edges, wireMaterial);
+            globeGroup.add(wire);
+
+            // Glowing points at vertices
+            const pointsMaterial = new THREE.PointsMaterial({
+                color: 0x22d3ee,
+                size: 0.018,
+                transparent: true,
+                opacity: 0.8
+            });
+            const points = new THREE.Points(geometry, pointsMaterial);
+            globeGroup.add(points);
+
+            // Outer atmosphere glow
+            const atmGeometry = new THREE.SphereGeometry(1.15, 32, 32);
+            const atmMaterial = new THREE.MeshBasicMaterial({
+                color: 0x4f46e5,
+                transparent: true,
+                opacity: 0.04,
+                side: THREE.BackSide
+            });
+            const atmosphere = new THREE.Mesh(atmGeometry, atmMaterial);
+            scene.add(atmosphere);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.enableDamping = true;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.2;
+
+            const labels = document.querySelectorAll('.floating-label');
+            const startTime = Date.now();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+
+                const elapsed = (Date.now() - startTime) / 1000;
+
+                labels.forEach(label => {
+                    const offset = parseFloat(label.getAttribute('data-offset')) || 0;
+                    const y = Math.sin(elapsed * 1.5 + offset) * 8;
+                    label.style.transform = `translateY(${y}px)`;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        });
+    </script>
+
+</section>
+
+    <!-- Footer Links – Мехмат СГУ -->
+<footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-16">
+      
+      <!-- Блок с логотипом и описанием -->
+      <div class="lg:col-span-2 flex flex-col gap-6">
+          <!-- Замените src на реальный логотип мехмата или СГУ -->
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdFMgXpEXXAtfFTwxdsEYy0Fzv-2gAWlS2Xw&s" alt="СГУ логотип" class="md:h-14 w-auto h-12 object-contain">        </a>
+        <p class="text-sm text-slate-500 leading-relaxed max-w-sm">
+          Механико-математический факультет — фундаментальное образование и передовые IT-компетенции. 
+          Готовим специалистов для науки, IT-индустрии и бизнеса с 1945 года.
+        </p>
+        <!-- Подписка на новости (можно оставить или убрать) -->
+        <form class="flex gap-2 max-w-sm mt-2" action="https://www.sgu.ru/struktura/mechmath/news" method="get">
+          <input type="email" placeholder="Ваш email для новостей" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+          <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            Подписаться
+          </button>
+        </form>
+      </div>
+
+      <!-- Пустая колонка для отступа (необязательно) -->
+      <div class="hidden lg:block lg:col-span-1"></div>
+
+      <!-- Раздел «Информация» -->
+      <div>
+        <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">Информация</h3>
+        <ul class="space-y-3">
+          <li><a href="https://www.sgu.ru/struktura/mechmath" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">О факультете</a></li>
+          <li><a href="https://www.sgu.ru/abiturient" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Поступление 2026</a></li>
+        </ul>
+      </div>
+
+      <!-- Раздел «Новости и события» -->
+      <div>
+        <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">Новости</h3>
+        <ul class="space-y-3">
+          <li><a href="https://www.sgu.ru/struktura/mechmath/news" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Все новости факультета</a></li>
+          <li><a href="https://www.sgu.ru/schedule/mm" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Расписание занятий</a></li>
+          <li><a href="https://www.sgu.ru/struktura/mechmath/vakansii-vypusknikam/partnyory" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Карьера и стажировки</a></li>
+        </ul>
+      </div>
+
+      <!-- Раздел «Контакты и соцсети» -->
+      <div>
+        <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">Контакты</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2 text-sm text-slate-500">
+            <iconify-icon icon="solar:map-point-linear" width="16" height="16" class="mt-0.5 shrink-0"></iconify-icon>
+            <span>410012, г. Саратов, ул. Большая Казачья, 112, корпус 9</span>
+          </li>
+          <li class="flex items-center gap-2 text-sm text-slate-500">
+            <iconify-icon icon="solar:phone-linear" width="16" height="16"></iconify-icon>
+            <a href="tel:+78452511612" class="hover:text-slate-900">+7 (8452) 26 - 15 - 54</a>
+          </li>
+          <li class="flex items-center gap-2 text-sm text-slate-500">
+            <iconify-icon icon="solar:mail-linear" width="16" height="16"></iconify-icon>
+            <a href="mailto:mechmath@sgu.ru" class="hover:text-slate-900">mexmat@sgu.ru</a>
+          </li>
+        </ul>
+        <div class="mt-6">
+          <h4 class="text-sm font-medium text-slate-900 mb-3">Мы в соцсетях</h4>
+          <div class="flex gap-4">
+            <a href="https://vk.com/sgu_mm" target="_blank" class="text-slate-400 hover:text-indigo-600 transition-colors" aria-label="ВКонтакте">
+              <iconify-icon icon="ri:vk-line" width="20" height="20"></iconify-icon>
+            </a>
+            <a href="https://t.me/sovetmmsgu" target="_blank" class="text-slate-400 hover:text-sky-500 transition-colors" aria-label="Telegram">
+              <iconify-icon icon="ri:telegram-line" width="20" height="20"></iconify-icon>
+            </a>
+            <a href="https://www.sgu.ru/struktura/mechmath" target="_blank" class="text-slate-400 hover:text-slate-900 transition-colors" aria-label="Официальный сайт">
+              <iconify-icon icon="solar:global-linear" width="20" height="20"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижняя часть футера (копирайт и правовая информация) -->
+    <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+        <p class="text-sm text-slate-500">
+          © 2026 Саратовский национальный исследовательский государственный университет имени Н.Г. Чернышевского
+        </p>
+        <div class="flex items-center gap-4 md:border-l md:border-slate-200 md:pl-6">
+          <a href="https://www.sgu.ru/sveden/document" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">
+            Правовая информация
+          </a>
+          <a href="https://www.sgu.ru/sveden/common" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">
+            Обратная связь
+          </a>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="https://www.sgu.ru/struktura/mechmath/abiturientu" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors flex items-center gap-1">
+          Поступить
+          <iconify-icon icon="solar:arrow-right-up-linear" width="14" height="14"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <script>
+        // Interactive Navigation background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-sm');
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.85)';
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+            }
+        });
+
+        // Interactive Departments Tabs Logic (Adapted from Linear's Disciplines of Creation)
+        const tabs = document.querySelectorAll('.dept-tab');
+        const contents = document.querySelectorAll('.dept-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.getAttribute('data-target');
+                const targetContent = document.getElementById(targetId);
+
+                // Reset all tabs
+                tabs.forEach(t => {
+                    t.classList.remove('bg-white', 'shadow-sm', 'border-slate-200');
+                    t.classList.add('border-transparent', 'hover:bg-slate-200/50');
+                });
+
+                // Set clicked tab active
+                tab.classList.remove('border-transparent', 'hover:bg-slate-200/50');
+                tab.classList.add('bg-white', 'shadow-sm', 'border-slate-200');
+
+                // Hide all contents
+                contents.forEach(c => {
+                    c.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto', 'relative');
+                    c.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none', 'absolute');
+                });
+
+                // Show target content
+                targetContent.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none', 'absolute');
+                targetContent.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto', 'relative');
+            });
+        });
+    </script>
+
+</body></html>
